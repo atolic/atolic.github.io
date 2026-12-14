@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мой проект — Главная страница</title>
+  <meta name="description" content="Краткое описание вашего сайта или проекта для поисковых систем">
+
+  <!-- Подключение чистого Bootstrap 5 (стили) -->
+  <link href="https://jsdelivr.net" rel="stylesheet">
+  
+  <!-- Если используете стили из скачанного шаблона, раскомментируйте строки ниже:
+  <link href="css/style.bundle.css" rel="stylesheet">
+  <link href="css/custom.css" rel="stylesheet">
+  -->
+
+  <style>
+    /* Плавная прокрутка при клике на пункты меню */
+    html {
+      scroll-behavior: smooth;
+    }
+    section {
+      padding: 80px 0;
+    }
+  </style>
+</head>
+
+<body class="home">
+
+  <!-- НАВИГАЦИЯ (ШАПКА) -->
+  <nav class="navbar navbar-expand-md navbar-light bg-white border-bottom sticky-top">
+    <div class="container">
+      <!-- Логотип -->
+      <a class="navbar-brand fw-bold" href="#">
+        МойЛоготип
+      </a>
+
+      <!-- Кнопка меню для мобильных экранов -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Переключить навигацию">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Пункты меню -->
+      <div class="collapse navbar-collapse" id="navbar">
+        <ul class="navbar-nav mx-auto mb-2 mb-md-0">
+          <li class="nav-item">
+            <a class="nav-link" href="#about">О проекте</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#features">Преимущества</a>
+          </li>
+          <!-- Пример выпадающего списка -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="catalogDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              Каталог
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="catalogDropdown">
+              <li><a class="dropdown-item" href="#products">Раздел 1</a></li>
+              <li><a class="dropdown-item" href="#products">Раздел 2</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#contacts">Контакты</a>
+          </li>
+        </ul>
+
+        <!-- Кнопка действия справа -->
+        <div class="d-flex">
+          <a href="#contacts" class="btn btn-primary">Связаться</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ГЛАВНЫЙ ЭКРАН (HERO) -->
+  <header class="bg-light py-5 border-bottom">
+    <div class="container py-5 text-center">
+      <h1 class="display-4 fw-bold mb-3">Заголовок вашего лендинга</h1>
+      <p class="lead text-muted mb-4 mx-auto" style="max-width: 600px;">
+        Краткое и понятное описание того, чем вы занимаетесь или какой продукт предлагаете.
+      </p>
+      <a href="#products" class="btn btn-primary btn-lg px-4 me-2">Смотреть каталог</a>
+      <a href="#about" class="btn btn-outline-secondary btn-lg px-4">Подробнее</a>
+    </div>
+  </header>
+
+  <!-- СЕКЦИЯ: О ПРОЕКТЕ -->
+  <section id="about">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-md-6">
+          <h2 class="fw-bold mb-3">О проекте</h2>
+          <p class="text-muted">
+            Здесь можно разместить информацию о вашей разработке, подходе к работе или истории создания проекта.
+          </p>
+        </div>
+        <div class="col-md-6 text-center">
+          <div class="bg-secondary bg-opacity-10 rounded p-5 text-muted">
+            [Место для фото или схемы]
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ: ПРЕИМУЩЕСТВА -->
+  <section id="features" class="bg-light">
+    <div class="container">
+      <h2 class="fw-bold text-center mb-5">Ключевые особенности</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">Надежность</h5>
+              <p class="card-text text-muted">Короткое описание первого преимущества в 2–3 строчки.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">Скорость работы</h5>
+              <p class="card-text text-muted">Короткое описание второго преимущества в 2–3 строчки.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">Простота настройки</h5>
+              <p class="card-text text-muted">Короткое описание третьего преимущества в 2–3 строчки.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ: КАТАЛОГ / ПРОДУКТЫ -->
+  <section id="products">
+    <div class="container">
+      <h2 class="fw-bold text-center mb-5">Наши решения</h2>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">Устройство / Модель №1</h5>
+              <p class="card-text text-muted">Основные характеристики и назначение.</p>
+              <a href="#contacts" class="btn btn-outline-primary btn-sm">Заказать / Узнать цену</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100">
+            <div class="card-body">
+              <h5 class="card-title fw-bold">Устройство / Модель №2</h5>
+              <p class="card-text text-muted">Основные характеристики и назначение.</p>
+              <a href="#contacts" class="btn btn-outline-primary btn-sm">Заказать / Узнать цену</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- СЕКЦИЯ: КОНТАКТЫ -->
+  <section id="contacts" class="bg-light border-top">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-3">Контакты</h2>
+      <p class="text-muted mb-4">Свяжитесь с нами удобным способом для консультации или заказа:</p>
+      <p class="mb-1"><strong>Email:</strong> info@example.com</p>
+      <p><strong>Telegram:</strong> @username</p>
+    </div>
+  </section>
+
+  <!-- ПОДВАЛ (FOOTER) -->
+  <footer class="py-4 bg-dark text-white text-center">
+    <div class="container">
+      <small class="text-white-50">© 2026 МойПроект. Все права защищены.</small>
+    </div>
+  </footer>
+
+  <!-- Подключение скриптов Bootstrap 5 (нужно для работы мобильного меню и выпадающих списков) -->
+  <script src="https://jsdelivr.net"></script>
+</body>
+
+</html>
+
