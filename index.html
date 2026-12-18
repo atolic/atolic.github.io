@@ -8,13 +8,109 @@
   <meta name="description" content="Описание страницы">
 
   <link href="css/bootstrap.min.css" rel="stylesheet">
+  <script>
+    if (localStorage.getItem('site-theme') === 'dark') {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  </script>
 
   <style>
     html {
       scroll-behavior: smooth;
     }
+
     section {
       padding: 70px 0;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+    }
+
+    :root[data-theme="dark"] body {
+      background-color: #111827;
+      color: #e5e7eb;
+    }
+
+    :root[data-theme="dark"] .navbar {
+      background-color: #17212d !important;
+      border-color: #344252 !important;
+    }
+
+    :root[data-theme="dark"] .navbar-light .navbar-brand,
+    :root[data-theme="dark"] .navbar-light .navbar-nav .nav-link {
+      color: #e5e7eb;
+    }
+
+    :root[data-theme="dark"] .navbar-light .navbar-nav .nav-link:hover,
+    :root[data-theme="dark"] .navbar-light .navbar-brand:hover {
+      color: #ffffff;
+    }
+
+    :root[data-theme="dark"] .navbar-toggler {
+      border-color: #718096;
+    }
+
+    :root[data-theme="dark"] .navbar-toggler-icon {
+      filter: invert(1);
+    }
+
+    :root[data-theme="dark"] .bg-light {
+      background-color: #1b2735 !important;
+    }
+
+    :root[data-theme="dark"] .border-bottom,
+    :root[data-theme="dark"] .border-top {
+      border-color: #344252 !important;
+    }
+
+    :root[data-theme="dark"] .text-muted {
+      color: #aab6c5 !important;
+    }
+
+    :root[data-theme="dark"] .card,
+    :root[data-theme="dark"] .dropdown-menu {
+      background-color: #202c3a;
+      border-color: #344252;
+      color: #e5e7eb;
+    }
+
+    :root[data-theme="dark"] .dropdown-item {
+      color: #e5e7eb;
+    }
+
+    :root[data-theme="dark"] .dropdown-item:hover,
+    :root[data-theme="dark"] .dropdown-item:focus {
+      background-color: #2b3a4b;
+      color: #ffffff;
+    }
+
+    :root[data-theme="dark"] .bg-secondary.bg-opacity-10 {
+      background-color: #253243 !important;
+    }
+
+    :root[data-theme="dark"] .btn-outline-secondary {
+      border-color: #aab6c5;
+      color: #d7e0eb;
+    }
+
+    :root[data-theme="dark"] .btn-outline-secondary:hover {
+      background-color: #d7e0eb;
+      color: #17212d;
+    }
+
+    :root[data-theme="dark"] .btn-outline-primary {
+      border-color: #8ab4ff;
+      color: #a9c8ff;
+    }
+
+    :root[data-theme="dark"] .btn-outline-primary:hover {
+      background-color: #8ab4ff;
+      color: #111827;
+    }
+
+    .theme-switch-label {
+      white-space: nowrap;
     }
   </style>
 </head>
@@ -51,8 +147,12 @@
           </li>
         </ul>
 
-        <div class="d-flex">
+        <div class="d-flex align-items-center gap-3 mt-3 mt-md-0">
           <a href="#reach" class="btn btn-primary">Написать</a>
+          <div class="form-check form-switch mb-0">
+            <input class="form-check-input" type="checkbox" role="switch" id="themeSwitch">
+            <label class="form-check-label theme-switch-label" for="themeSwitch">Тёмная тема</label>
+          </div>
         </div>
       </div>
     </div>
@@ -182,6 +282,14 @@
           bootstrap.Collapse.getOrCreateInstance(menuEl).hide();
         }
       });
+    });
+
+    const themeSwitch = document.getElementById('themeSwitch');
+    themeSwitch.checked = document.documentElement.dataset.theme === 'dark';
+    themeSwitch.addEventListener('change', function () {
+      const theme = themeSwitch.checked ? 'dark' : 'light';
+      document.documentElement.dataset.theme = theme;
+      localStorage.setItem('site-theme', theme);
     });
   </script>
 </body>
